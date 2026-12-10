@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#54A851">
+  <title>Merge Meadow — V3.0 Complete Experience</title>
+  <meta http-equiv="Cache-Control" content="no-store">
+  <link rel="stylesheet" href="src/styles.css?v=3.0">
+</head>
+<body>
+  <!-- Cozy Animated Meadow Sky & Hills Backdrop -->
+  <div class="bg-scene" aria-hidden="true">
+    <div class="bg-sun-glow"></div>
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+    <div class="bg-hills">
+      <div class="hill hill-far"></div>
+      <div class="hill hill-mid"></div>
+      <div class="hill hill-near"></div>
+    </div>
+  </div>
+
+  <!-- Welcome Screen Overlay -->
+  <div class="welcome-overlay" id="welcome-overlay" role="dialog" aria-modal="true" aria-label="Welcome to Merge Meadow">
+    <div class="welcome-card">
+      <div class="welcome-crest" id="welcome-logo"></div>
+      <h1 class="welcome-title">Merge Meadow</h1>
+      <p class="welcome-subtitle" id="welcome-subtitle">Merge blooms, fulfill orders, restore your garden, compete weekly, and collect rare cosmetics.</p>
+      <div class="welcome-meta" id="welcome-meta"></div>
+      <button class="btn-3d btn-plant welcome-play-btn" id="btn-welcome-play" type="button">
+        <span id="welcome-play-label">Start Gardening</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Game Shell -->
+  <div class="app-shell" id="app-shell">
+    <!-- Top Game Header -->
+    <header class="game-header">
+      <div class="header-top">
+        <div class="brand-lockup">
+          <span class="brand-crest" id="hud-logo"></span>
+          <span class="brand-name">Merge Meadow</span>
+        </div>
+
+        <div class="header-actions">
+          <button class="hdr-icon-btn" id="btn-social" type="button" title="Weekly League &amp; Friends" aria-label="Weekly League">
+            <span>🏆</span>
+          </button>
+          <button class="hdr-icon-btn" id="btn-daily-login" type="button" title="Daily Login Calendar" aria-label="Daily Login Rewards">
+            <span>📅</span>
+            <span class="hdr-dot" id="dot-daily-login" hidden></span>
+          </button>
+          <button class="hdr-icon-btn" id="btn-chests" type="button" title="Treasure Chests" aria-label="Treasure Chests">
+            <span>🧰</span>
+            <span class="hdr-count" id="count-chests" hidden>0</span>
+          </button>
+          <button class="hdr-icon-btn" id="btn-almanac" type="button" title="Plant Progression Book" aria-label="Plant Progression">
+            <span>📖</span>
+          </button>
+          <button class="hdr-icon-btn" id="btn-pause" type="button" title="Pause Game" aria-label="Pause Game">
+            <span>⏸️</span>
+          </button>
+          <button class="hdr-icon-btn" id="btn-settings" type="button" title="Settings" aria-label="Settings">
+            <span>⚙️</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Currencies & Player Profile Row -->
+      <div class="header-stats-row">
+        <button class="profile-chip" id="btn-profile" type="button" aria-label="Player Profile">
+          <div class="avatar-circle">
+            <span id="hud-avatar">🌸</span>
+            <span class="lvl-badge" id="hud-level">1</span>
+          </div>
+          <div class="xp-col">
+            <div class="xp-labels">
+              <span class="player-name" id="hud-name">Gardener</span>
+              <span class="xp-nums" id="hud-xp-text">0/20 XP</span>
+            </div>
+            <div class="xp-track">
+              <div class="xp-fill" id="hud-xp-fill"></div>
+            </div>
+          </div>
+        </button>
+
+        <div class="currency-group">
+          <div class="cur-pill" id="res-coins">
+            <span class="cur-svg" id="icon-hud-coin"></span>
+            <span class="cur-num" id="hud-coins">0</span>
+            <button class="cur-plus" id="btn-plus-coins" type="button" aria-label="Get Coins">+</button>
+          </div>
+
+          <div class="cur-pill" id="res-gems">
+            <span class="cur-svg" id="icon-hud-gem"></span>
+            <span class="cur-num" id="hud-gems">5</span>
+            <button class="cur-plus purple" id="btn-plus-gems" type="button" aria-label="Get Gems">+</button>
+          </div>
+
+          <div class="cur-pill" id="res-energy">
+            <span class="cur-svg" id="icon-hud-energy"></span>
+            <span class="cur-num" id="hud-energy">12/20</span>
+            <span class="energy-cd" id="hud-energy-timer"></span>
+            <button class="cur-plus green" id="btn-plus-energy" type="button" aria-label="Refill Energy">+</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5-Tab Navigation: Board | Garden | Quests | Events | Shop -->
+      <nav class="mode-switcher five-tabs" aria-label="Game Sections">
+        <button class="mode-tab active" id="tab-board" data-mode="board" type="button">
+          <span>🌱</span><span>Board</span>
+          <span class="tab-dot" id="dot-orders" hidden></span>
+        </button>
+        <button class="mode-tab" id="tab-garden" data-mode="garden" type="button">
+          <span>🏡</span><span>Garden</span>
+          <span class="tab-dot" id="dot-garden" hidden></span>
+        </button>
+        <button class="mode-tab" id="tab-quests" data-mode="quests" type="button">
+          <span>🎯</span><span>Quests</span>
+          <span class="tab-dot" id="dot-quests" hidden></span>
+        </button>
+        <button class="mode-tab" id="tab-events" data-mode="events" type="button">
+          <span>🎪</span><span>Events</span>
+          <span class="tab-dot" id="dot-events" hidden></span>
+        </button>
+        <button class="mode-tab" id="tab-shop" data-mode="shop" type="button">
+          <span>🛒</span><span>Shop</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- SECTION 1: MERGE BOARD + CHARACTER ORDERS + BOOSTERS -->
+    <div class="mode-panel" id="panel-board">
+      <section class="tutorial-banner" id="tutorial-banner" aria-live="polite" hidden>
+        <div class="tut-step-pill" id="tut-step-pill">Step 1 of 6</div>
+        <div class="tut-content">
+          <h2 class="tut-title" id="tut-title">Welcome to the 5×5 Board!</h2>
+          <p class="tut-desc" id="tut-desc">This cozy garden grid is where seeds grow and evolve.</p>
+        </div>
+        <div class="tut-actions">
+          <button class="tut-skip-btn" id="btn-tut-skip" type="button">Skip</button>
+          <button class="btn-3d btn-plant tut-next-btn" id="btn-tut-next" type="button">Next</button>
+        </div>
+      </section>
+
+      <!-- Character Orders Tray -->
+      <section class="orders-section" aria-label="Character Orders">
+        <div class="orders-head">
+          <span class="orders-title">📬 Garden Orders</span>
+          <span class="buff-pill" id="buff-double-pill" hidden>2× Coins: <b id="buff-double-sec">60s</b></span>
+          <button type="button" class="ad-double-btn" id="btn-double-order-ad" hidden>🎬 2× Last Order</button>
+          <span class="orders-sub" id="orders-completed-label">0 Delivered</span>
+        </div>
+        <div class="orders-tray" id="orders-tray"></div>
+      </section>
+
+      <!-- No Available Move / Low Energy Banner -->
+      <div class="state-alert" id="state-alert" hidden>
+        <span class="state-alert-msg" id="state-alert-msg">Out of energy &amp; no matching pairs left!</span>
+        <button class="state-alert-btn" id="btn-state-alert" type="button">Get Bonus</button>
+      </div>
+
+      <!-- Centerpiece 5x5 Merge Board -->
+      <main class="board-stage">
+        <div class="board-frame" id="board-frame">
+          <div class="board-rim"></div>
+          <div class="grid" id="grid" role="grid" aria-label="5 by 5 Merge Board"></div>
+          <div class="fx-layer" id="fx-layer" aria-hidden="true"></div>
+        </div>
+      </main>
+
+      <!-- Bottom Controls -->
+      <section class="controls-bar" aria-label="Game Controls">
+        <button class="btn-3d btn-plant" id="btn-spawn" type="button">
+          <span class="ctl-ico">🌱</span>
+          <span class="ctl-txt"><strong>Plant Seed</strong><small>Costs 1 ⚡</small></span>
+        </button>
+
+        <button class="btn-3d btn-bonus" id="btn-ad" type="button">
+          <span class="ctl-ico">🎬</span>
+          <span class="ctl-txt"><strong>Daily Ad</strong><small>Optional</small></span>
+        </button>
+
+        <button class="btn-3d btn-shop" id="btn-shop" type="button">
+          <span class="ctl-ico">🛒</span>
+          <span class="ctl-txt"><strong>Shop</strong><small>7 Sections</small></span>
+        </button>
+
+        <button class="btn-3d btn-hint" id="btn-hint" type="button" title="Highlight a matching pair">
+          <span class="ctl-ico">💡</span>
+          <span class="ctl-txt"><strong>Hint</strong><small>Find Pair</small></span>
+        </button>
+      </section>
+
+      <!-- 6-Booster Strip -->
+      <section class="booster-bar six-boosters" aria-label="Board Boosters">
+        <button class="booster-btn" id="boost-doubleCoins" data-booster="doubleCoins" type="button" title="2× Coins for 60s">
+          <span>🪙</span><span>2×</span><span class="b-cnt" id="cnt-doubleCoins">1</span>
+        </button>
+        <button class="booster-btn" id="boost-instantMerge" data-booster="instantMerge" type="button" title="Auto Merge best pair">
+          <span>⚡</span><span>Merge</span><span class="b-cnt" id="cnt-instantMerge">1</span>
+        </button>
+        <button class="booster-btn" id="boost-wildSeed" data-booster="wildSeed" type="button" title="Evolve any plant +1 tier">
+          <span>🌟</span><span>Wild</span><span class="b-cnt" id="cnt-wildSeed">1</span>
+        </button>
+        <button class="booster-btn" id="boost-shuffle" data-booster="shuffle" type="button" title="Shuffle board">
+          <span>🔀</span><span>Shuffle</span><span class="b-cnt" id="cnt-shuffle">1</span>
+        </button>
+        <button class="booster-btn" id="boost-extraEnergy" data-booster="extraEnergy" type="button" title="Restore +8 Energy">
+          <span>🔋</span><span>+8⚡</span><span class="b-cnt" id="cnt-extraEnergy">1</span>
+        </button>
+        <button class="booster-btn" id="btn-undo" type="button" title="Undo last move">
+          <span>↩️</span><span>Undo</span><span class="b-cnt" id="cnt-undo">2</span>
+        </button>
+      </section>
+
+      <!-- Merge Progression Indicator Strip -->
+      <button class="progression-strip" id="btn-open-progression" type="button" title="View all plant tiers">
+        <div class="prog-strip-head">
+          <span>Merge Progression (<span id="discovered-count">2</span>/<span id="total-tiers-count">12</span> Discovered)</span>
+          <span class="prog-link">Details ▸</span>
+        </div>
+        <div class="chain-row" id="chain-preview"></div>
+      </button>
+    </div>
+
+    <!-- SECTION 2: MAGICAL GARDEN WORLD -->
+    <section class="mode-panel garden-view" id="panel-garden" aria-label="Magical Garden World" hidden>
+      <div class="garden-header-card">
+        <div>
+          <h2 class="garden-h2">Magical Garden World</h2>
+          <p class="subtext">Restore 5 cozy realms using Coins earned from merges &amp; orders.</p>
+        </div>
+        <span class="garden-overall-pill" id="garden-overall-prog">0% Restored</span>
+      </div>
+
+      <div class="garden-area-tabs" id="garden-area-tabs"></div>
+
+      <div class="garden-diorama-wrap" id="garden-diorama-wrap">
+        <div class="garden-diorama" id="garden-diorama"></div>
+        <div class="garden-diorama-badges">
+          <span class="area-badge" id="garden-area-title">Blossom Meadow</span>
+          <span class="area-badge" id="garden-area-progress">0 / 7 Restored</span>
+        </div>
+      </div>
+
+      <div class="garden-chars-card">
+        <div class="chars-head">Garden Friends (Tap to chat)</div>
+        <div class="garden-characters-strip" id="garden-characters-strip"></div>
+      </div>
+
+      <div class="garden-tasks-list" id="garden-tasks-list"></div>
+    </section>
+
+    <!-- SECTION 3: QUESTS, WEEKLY, ACHIEVEMENTS & LUCKY SPIN -->
+    <section class="mode-panel" id="panel-quests" aria-label="Quests and Retention" hidden>
+      <div class="subtab-strip">
+        <button class="subtab-pill active" data-questsub="daily" type="button">Daily</button>
+        <button class="subtab-pill" data-questsub="weekly" type="button">Weekly</button>
+        <button class="subtab-pill" data-questsub="achievements" type="button">Achievements</button>
+        <button class="subtab-pill" data-questsub="spin" type="button">Lucky Spin</button>
+      </div>
+      <div id="qpane-daily"></div>
+      <div id="qpane-weekly" hidden></div>
+      <div id="qpane-achievements" hidden></div>
+      <div id="qpane-spin" hidden></div>
+    </section>
+
+    <!-- SECTION 4: SEASONAL LIVE EVENTS -->
+    <section class="mode-panel" id="panel-events" aria-label="Seasonal Live Events" hidden>
+      <div id="events-container"></div>
+    </section>
+
+    <!-- SECTION 5: REDESIGNED 7-SECTION SHOP -->
+    <section class="mode-panel" id="panel-shop" aria-label="Meadow Shop" hidden>
+      <div id="shop-container"></div>
+    </section>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Unified Modal System -->
+  <div class="modal-back" id="modal-back" role="dialog" aria-modal="true" hidden>
+    <div class="modal-card" id="modal-card"></div>
+  </div>
+
+  <script defer src="src/data/catalog.js?v=3.0"></script>
+  <script defer src="src/data/retention.js?v=3.0"></script>
+  <script defer src="src/data/monetization.js?v=3.0"></script>
+  <script defer src="src/ui/svgAssets.js?v=3.0"></script>
+  <script defer src="src/engine/sound.js?v=3.0"></script>
+  <script defer src="src/engine/state.js?v=3.0"></script>
+  <script defer src="src/services/platform.js?v=3.0"></script>
+  <script defer src="src/engine/game.js?v=3.0"></script>
+  <script defer src="src/ui/board.js?v=3.0"></script>
+  <script defer src="src/ui/garden.js?v=3.0"></script>
+  <script defer src="src/ui/panels.js?v=3.0"></script>
+  <script defer src="src/ui/retention.js?v=3.0"></script>
+  <script defer src="src/ui/shop.js?v=3.0"></script>
+  <script defer src="src/ui/social.js?v=3.0"></script>
+  <script defer src="src/main.js?v=3.0"></script>
+</body>
+</html>
